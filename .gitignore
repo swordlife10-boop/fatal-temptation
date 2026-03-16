@@ -1,0 +1,16 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# 项目特定
+.claude/
+.qoder/
+project.private.config.json
+
+# 临时文件
+*.log
+*.tmp

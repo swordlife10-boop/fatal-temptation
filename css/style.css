@@ -1,0 +1,410 @@
+/* 《致命诱惑》H5 游戏样式 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  font-size: 16px;
+  color: #ffffff;
+  background: #000;
+}
+
+/* ===== 游戏容器 ===== */
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ===== 场景背景 ===== */
+#scene-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #0a0a0a, #1a1a1a);
+  transition: background 1s ease;
+  z-index: 1;
+}
+
+/* ===== 开始界面 ===== */
+#start-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  background: linear-gradient(180deg, #1a0a2a 0%, #0a0520 50%, #050210 100%);
+  transition: opacity 0.6s ease;
+}
+
+#start-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#start-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #c8a0ff;
+  letter-spacing: 8px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 20px rgba(200, 160, 255, 0.5);
+}
+
+#start-subtitle {
+  font-size: 18px;
+  color: #888;
+  letter-spacing: 4px;
+  margin-bottom: 60px;
+}
+
+#name-input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+#name-input-container label {
+  font-size: 14px;
+  color: #aaa;
+  letter-spacing: 2px;
+}
+
+#player-name {
+  width: 200px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#player-name:focus {
+  border-color: rgba(200, 160, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#player-name::placeholder {
+  color: #666;
+}
+
+#start-btn {
+  padding: 14px 48px;
+  background: rgba(200, 160, 255, 0.15);
+  border: 1px solid rgba(200, 160, 255, 0.4);
+  border-radius: 8px;
+  color: #c8a0ff;
+  font-size: 16px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+#start-btn:hover {
+  background: rgba(200, 160, 255, 0.25);
+  border-color: rgba(200, 160, 255, 0.6);
+  transform: scale(1.02);
+}
+
+#start-btn:active {
+  transform: scale(0.98);
+}
+
+/* ===== 点击区域 ===== */
+#click-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: pointer;
+}
+
+/* ===== 对话面板 ===== */
+#dialogue-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 160px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.92) 100%);
+  padding: 40px 24px 32px;
+  z-index: 10;
+  transition: opacity 0.4s ease;
+}
+
+#dialogue-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#speaker-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+#dialogue-text {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #eee;
+  min-height: 54px;
+  letter-spacing: 0.5px;
+}
+
+/* 点击提示 */
+#dialogue-panel::after {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  right: 24px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid rgba(255,255,255,0.4);
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ===== 选择按钮 ===== */
+#choices-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+#choices-container.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.choice-btn {
+  width: 85%;
+  max-width: 360px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #eee;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.choice-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.02);
+}
+
+.choice-btn:active {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(0.98);
+}
+
+/* ===== 道具通知 ===== */
+#item-notification {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: rgba(40, 20, 60, 0.9);
+  border: 1px solid rgba(200, 150, 255, 0.4);
+  border-radius: 8px;
+  padding: 12px 24px;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s ease;
+  white-space: nowrap;
+}
+
+#item-notification.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#item-notification span {
+  color: #c8a0ff;
+  font-size: 15px;
+}
+
+/* ===== 结局画面 ===== */
+#ending-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  padding: 30px;
+}
+
+#ending-screen.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#ending-title {
+  font-size: 22px;
+  color: #c8a0ff;
+  margin-bottom: 32px;
+  text-align: center;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+#ending-content {
+  text-align: center;
+  width: 100%;
+}
+
+.ending-item {
+  color: #a0d8a0;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.ending-affection {
+  color: #f0a0c0;
+  font-size: 16px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.ending-unlock {
+  color: #80c0ff;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+#restart-btn {
+  margin-top: 40px;
+  padding: 12px 36px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #ddd;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+#restart-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== 顶部工具栏 ===== */
+#toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ===== 移动端适配 ===== */
+@media (min-width: 481px) {
+  #game-container {
+    max-width: 480px;
+    height: 100vh;
+    border-left: 1px solid #222;
+    border-right: 1px solid #222;
+  }
+}
+
+@media (max-height: 500px) {
+  #dialogue-panel {
+    min-height: 120px;
+    padding: 24px 20px 20px;
+  }
+
+  #dialogue-text {
+    font-size: 16px;
+    min-height: 40px;
+  }
+}
+
+/* 安全区域适配 (iPhone X+) */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  #dialogue-panel {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>致命诱惑 - 第一章「WAITING」</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- 场景背景 -->
+    <div id="scene-background"></div>
+
+    <!-- 开始界面 -->
+    <div id="start-screen">
+      <div id="start-title">致命诱惑</div>
+      <div id="start-subtitle">第一章「WAITING」</div>
+      <div id="name-input-container">
+        <label for="player-name">请输入你的名字：</label>
+        <input type="text" id="player-name" placeholder="我" maxlength="10">
+      </div>
+      <button id="start-btn">开始游戏</button>
+    </div>
+
+    <!-- 点击区域 -->
+    <div id="click-area"></div>
+
+    <!-- 对话面板 -->
+    <div id="dialogue-panel">
+      <div id="speaker-name"></div>
+      <div id="dialogue-text"></div>
+    </div>
+
+    <!-- 选择容器 -->
+    <div id="choices-container"></div>
+
+    <!-- 道具通知 -->
+    <div id="item-notification">
+      获得：<span id="item-name"></span>
+    </div>
+
+    <!-- 结局画面 -->
+    <div id="ending-screen">
+      <div id="ending-title"></div>
+      <div id="ending-content"></div>
+      <button id="restart-btn">重新开始</button>
+    </div>
+
+    <!-- 工具栏 -->
+    <div id="toolbar">
+      <button id="save-btn" class="toolbar-btn">存档</button>
+      <button id="load-btn" class="toolbar-btn">读档</button>
+      <button id="exit-btn" class="toolbar-btn">退出</button>
+    </div>
+  </div>
+
+  <script src="js/chapter1.js"></script>
+  <script src="js/engine.js"></script>
+
+  <!-- 背景音乐 -->
+  <script>
+    (function() {
+      // 创建音频上下文
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+
+      const ctx = new AudioContext();
+      let isPlaying = false;
+      let oscillators = [];
+      let gainNodes = [];
+
+      // 创建空灵恐怖音效
+      function createEtherealSound() {
+        const now = ctx.currentTime;
+
+        // 基础低音 drone
+        const droneOsc = ctx.createOscillator();
+        const droneGain = ctx.createGain();
+        droneOsc.type = 'sine';
+        droneOsc.frequency.setValueAtTime(55, now); // A1
+        droneOsc.frequency.exponentialRampToValueAtTime(52, now + 8);
+        droneGain.gain.setValueAtTime(0.15, now);
+        droneOsc.connect(droneGain);
+        droneGain.connect(ctx.destination);
+        droneOsc.start(now);
+        oscillators.push(droneOsc);
+        gainNodes.push(droneGain);
+
+        // 次低音
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = 'triangle';
+        subOsc.frequency.setValueAtTime(27.5, now); // A0
+        subGain.gain.setValueAtTime(0.1, now);
+        subOsc.connect(subGain);
+        subGain.connect(ctx.destination);
+        subOsc.start(now);
+        oscillators.push(subOsc);
+        gainNodes.push(subGain);
+
+        // 飘忽的高音
+        function addHighTone(delay, freq, duration) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(0, now + delay);
+          gain.gain.linearRampToValueAtTime(0.08, now + delay + 2);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + duration);
+        }
+
+        // 添加几个飘忽的高音
+        addHighTone(2, 220, 12);
+        addHighTone(6, 261.63, 10);
+        addHighTone(10, 196, 14);
+        addHighTone(15, 233.08, 11);
+
+        // 循环创建氛围音
+        setInterval(() => {
+          if (!isPlaying) return;
+          const freq = [196, 220, 261.63, 293.66, 329.63][Math.floor(Math.random() * 5)];
+          addHighTone(0, freq, 8 + Math.random() * 6);
+        }, 8000);
+      }
+
+      // 用户首次交互时启动音乐
+      function startMusic() {
+        if (isPlaying) return;
+        isPlaying = true;
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        createEtherealSound();
+      }
+
+      // 监听用户交互
+      document.addEventListener('click', startMusic, { once: true });
+      document.addEventListener('touchstart', startMusic, { once: true });
+      document.addEventListener('keydown', startMusic, { once: true });
+    })();
+  </script>
+</body>
+</html>
